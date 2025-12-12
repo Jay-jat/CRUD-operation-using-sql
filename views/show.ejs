@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Users Data</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 40px;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ece9e6, #ffffff);
+        display: flex;
+        justify-content: center;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 900px;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        transition: 0.3s ease;
+      }
+
+      .container:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #5a67d8;
+        color: #fff;
+        padding: 14px;
+        text-align: left;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      td {
+        padding: 14px;
+        font-size: 15px;
+        color: #444;
+        background: #f9f9ff;
+      }
+
+      tr:nth-child(even) td {
+        background: #f1f1ff;
+      }
+
+      tr:hover td {
+        background: #e5e5ff;
+        transition: 0.2s ease;
+      }
+
+      /* ---------- Styled Button ---------- */
+      button {
+        padding: 8px 16px;
+        background: #5a67d8;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.25s ease;
+        box-shadow: 0 4px 10px rgba(90, 103, 216, 0.3);
+      }
+
+      button:hover {
+        background: #434190;
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(90, 103, 216, 0.4);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>All Users Data</h2>
+
+      <table>
+        <tr>
+          <th>Id</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Action</th>
+        </tr>
+
+        <% for (let user of users) { %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+
+          <td>
+            <form method="GET" action="/user/<%= user.id %>/edit">
+              <button>Edit Username</button>
+            </form>
+          </td>
+        </tr>
+        <% } %>
+      </table>
+    </div>
+  </body>
+</html>

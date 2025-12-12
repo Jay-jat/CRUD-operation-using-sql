@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Count</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ece9e6, #ffffff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 40px 50px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        text-align: center;
+        transition: 0.3s ease;
+        width: 90%;
+        max-width: 550px;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+      }
+
+      h2 {
+        margin: 0 0 20px;
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .highlight {
+        color: #5a67d8;
+        font-weight: 700;
+      }
+
+      button {
+        margin-top: 18px;
+        padding: 12px 28px;
+        border: none;
+        background: #5a67d8;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.25s ease;
+        font-weight: 500;
+      }
+
+      button:hover {
+        background: #434190;
+        transform: scale(1.05);
+      }
+
+      h3 {
+        margin-top: 35px;
+        font-size: 20px;
+        font-weight: 600;
+        color: #444;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+        text-align: left;
+      }
+
+      li {
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+        font-size: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .username {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .email {
+        color: #666;
+        margin-left: 5px;
+      }
+
+      .delete-btn {
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: 0.2s ease;
+      }
+
+      .delete-btn:hover {
+        background: #e63946;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2>
+        The total number of users are :
+        <span class="highlight"><%= count %></span>
+      </h2>
+
+      <button onclick="window.location.href='/user'">Join us today</button>
+      <button onclick="window.location.href='/user/new'">Add New User</button>
+
+      <!-- User List Section -->
+      <h3>All Users</h3>
+
+      <ul>
+        <% users.forEach(user => { %>
+        <li>
+          <div>
+            <span class="username"><%= user.username %></span>
+            <span class="email">— <%= user.email %></span>
+          </div>
+
+          <!-- Delete Button -->
+          <form action="/user/<%= user.id %>?_method=DELETE" method="POST">
+            <button class="delete-btn" type="submit">Delete</button>
+          </form>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+  </body>
+</html>
